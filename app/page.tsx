@@ -184,7 +184,7 @@ export default function HomePage() {
               return (
                 <article key={i} id={['beigorri', 'plazaola', 'larraun'][i]} className={slideClass} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'clamp(2rem, 5vw, 4.5rem)', alignItems: 'center' }}>
                   {/* image / placeholder */}
-                  <div style={{ order: isReversed ? 2 : undefined, position: 'relative', borderRadius: 4, overflow: 'hidden', aspectRatio: '4 / 3.2', ...(imgSrc ? {} : { background: `${accent}`, backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 14px, transparent 14px 28px)' }) }}>
+                  <div className="act-img" style={{ order: isReversed ? 2 : undefined, position: 'relative', borderRadius: 4, overflow: 'hidden', aspectRatio: '4 / 3.2', ...(imgSrc ? {} : { background: `${accent}`, backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 14px, transparent 14px 28px)' }) }}>
                     {imgSrc ? (
                       <img src={imgSrc} alt={item.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
@@ -197,7 +197,7 @@ export default function HomePage() {
                   </div>
 
                   {/* text */}
-                  <div style={{ order: isReversed ? 1 : undefined }}>
+                  <div className="act-text" style={{ order: isReversed ? 1 : undefined }}>
                     <p style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: accent, margin: '0 0 0.7rem' }}>{item.kicker}</p>
                     <h3 style={{ fontFamily: 'var(--font-fraunces), serif', fontWeight: 500, fontSize: 'clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem)', lineHeight: 1.05, letterSpacing: '-0.015em', margin: 0 }}>{item.name}</h3>
                     <p style={{ fontFamily: 'var(--font-fraunces), serif', fontStyle: 'italic', fontSize: '1.2rem', color: accent, margin: '0.5rem 0 0' }}>{item.tagline}</p>

@@ -46,32 +46,40 @@ export default function Header({ lang, setLang, scrolled, waHref, bookLabel, nav
         maxWidth: 1280, margin: '0 auto',
         padding: '0 clamp(1.25rem, 4vw, 3rem)',
         height: 76, display: 'flex', alignItems: 'center',
-        justifyContent: 'space-between', gap: '1.5rem',
+        justifyContent: 'space-between', gap: '1rem',
+        overflow: 'hidden',
       }}>
-        <a href="/" style={{ display: 'flex', flexDirection: 'column', gap: 1, textDecoration: 'none', color: brandColor, transition: 'color .35s ease' }}>
+        <a href="/" style={{ display: 'flex', flexDirection: 'column', gap: 1, textDecoration: 'none', color: brandColor, transition: 'color .35s ease', flexShrink: 0 }}>
           <span style={{ fontFamily: 'var(--font-fraunces), serif', fontWeight: 600, fontSize: '1.32rem', letterSpacing: '-0.01em', lineHeight: 1 }}>Aralar</span>
           <span style={{ fontWeight: 600, fontSize: '0.62rem', letterSpacing: '0.32em', textTransform: 'uppercase', opacity: 0.72 }}>Abentura</span>
         </a>
 
-        <nav style={{ display: 'flex', alignItems: 'center', gap: 'clamp(1rem, 2.4vw, 2.2rem)', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+        {/* nav: flexWrap nowrap — el CSS oculta elementos en breakpoints bajos */}
+        <nav style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.75rem, 2vw, 2rem)', flexWrap: 'nowrap', justifyContent: 'flex-end' }}>
+
+          {/* Oculto en tablet (<900px) via .nav-text-link CSS */}
           {navLinks.map(({ href, label }) => (
-            <a key={href} href={href} style={{ fontWeight: 500, fontSize: '0.94rem', textDecoration: 'none', color: linkColor, transition: 'color .35s ease', whiteSpace: 'nowrap' }}>
+            <a key={href} href={href} className="nav-text-link"
+              style={{ fontWeight: 500, fontSize: '0.94rem', textDecoration: 'none', color: linkColor, transition: 'color .35s ease', whiteSpace: 'nowrap' }}>
               {label}
             </a>
           ))}
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 2, padding: 3, borderRadius: '999px', border: `1px solid ${chromeBorder}` }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 2, padding: 3, borderRadius: '999px', border: `1px solid ${chromeBorder}`, flexShrink: 0 }}>
             <button type="button" onClick={() => setLang('es')} style={langBtn('es')}>ES</button>
             <button type="button" onClick={() => setLang('eu')} style={langBtn('eu')}>EU</button>
             <button type="button" onClick={() => setLang('en')} style={langBtn('en')}>EN</button>
           </div>
 
-          <a href={waHref} target="_blank" rel="noopener noreferrer" style={{
-            display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            fontWeight: 600, fontSize: '0.9rem', color: '#ffffff',
-            background: '#e08a3c', padding: '0.6rem 1.1rem',
-            borderRadius: '999px', whiteSpace: 'nowrap',
-          }}>
+          {/* Oculto en móvil (<640px) via .nav-cta CSS — el FAB de WhatsApp lo suple */}
+          <a href={waHref} target="_blank" rel="noopener noreferrer"
+            className="nav-cta"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+              fontWeight: 600, fontSize: '0.9rem', color: '#ffffff',
+              background: '#e08a3c', padding: '0.6rem 1.1rem',
+              borderRadius: '999px', whiteSpace: 'nowrap', flexShrink: 0,
+            }}>
             {bookLabel}
           </a>
         </nav>

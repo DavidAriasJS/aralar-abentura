@@ -1,6 +1,13 @@
 *, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: 76px;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden;
   background: #f4efe4;
   font-family: var(--font-outfit), system-ui, sans-serif;
   color: #16201a;
@@ -23,7 +30,7 @@ a { text-decoration: none; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Hero text — CSS driven, zero JS dependency */
+/* Hero text: stagger CSS — sin dependencia de JS */
 .hero-text {
   animation: ab-hero-in 0.7s cubic-bezier(.2,.6,.2,1) both;
 }
@@ -33,6 +40,29 @@ a { text-decoration: none; }
 .hero-text:nth-child(4) { animation-delay: 0.65s; }
 .hero-text:nth-child(5) { animation-delay: 0.80s; }
 .hero-text:nth-child(6) { animation-delay: 0.95s; }
+
+/* ── Responsive header ───────────────────────────────────────────── */
+
+/* Tablet (<900px): ocultar links de texto del nav, mantener lang + CTA */
+@media (max-width: 899px) {
+  .nav-text-link { display: none !important; }
+}
+
+/* Móvil (<640px): ocultar también el botón CTA del header (el FAB lo cubre) */
+@media (max-width: 639px) {
+  .nav-cta { display: none !important; }
+}
+
+/* ── Actividades: imagen siempre primero en móvil ───────────────── */
+@media (max-width: 639px) {
+  .act-img { order: 0 !important; }
+  .act-text { order: 1 !important; }
+}
+
+/* ── Galería activity page: 2 cols en móvil ─────────────────────── */
+@media (max-width: 599px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
 
 /* ── Reduced motion ─────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

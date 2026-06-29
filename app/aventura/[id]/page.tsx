@@ -231,7 +231,7 @@ function ActivityContent() {
         <section style={{ background: '#ebe3d2', padding: 'clamp(3rem, 7vw, 5rem) 0' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 3rem)' }}>
             <p data-reveal="" style={{ fontSize: '0.76rem', fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: accent, margin: '0 0 1.5rem' }}>{ui.galleryLabel}</p>
-            <div className="anim-gallery" style={{ display: 'grid', gap: '0.9rem', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+            <div className="anim-gallery gallery-grid" style={{ display: 'grid', gap: '0.9rem', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
               {meta.gallery.map((src, i) => (
                 <div key={i} className="anim-gallery-item" style={{ position: 'relative', overflow: 'hidden', borderRadius: 4, aspectRatio: '4 / 3' }}>
                   <img src={src} alt={page.hero.title} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
