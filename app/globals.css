@@ -1,0 +1,41 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4efe4;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  color: #16201a;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; }
+
+/* ── CSS animations (no JS dependency) ──────────────────────────── */
+@keyframes ab-kenburns {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1.0); }
+}
+@keyframes ab-scrolldot {
+  0%   { opacity: 0; transform: translate(-50%, 0); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 13px); }
+}
+@keyframes ab-hero-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero text — CSS driven, zero JS dependency */
+.hero-text {
+  animation: ab-hero-in 0.7s cubic-bezier(.2,.6,.2,1) both;
+}
+.hero-text:nth-child(1) { animation-delay: 0.15s; }
+.hero-text:nth-child(2) { animation-delay: 0.30s; }
+.hero-text:nth-child(3) { animation-delay: 0.50s; }
+.hero-text:nth-child(4) { animation-delay: 0.65s; }
+.hero-text:nth-child(5) { animation-delay: 0.80s; }
+.hero-text:nth-child(6) { animation-delay: 0.95s; }
+
+/* ── Reduced motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .hero-text { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
