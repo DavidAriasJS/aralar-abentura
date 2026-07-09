@@ -3,11 +3,21 @@ export type ActivityId = 'beigorri' | 'plazaola' | 'larraun'
 
 export const ACTIVITY_ORDER: ActivityId[] = ['beigorri', 'plazaola', 'larraun']
 
-export const ACTIVITY_META = {
+export const ACTIVITY_META: Record<ActivityId, {
+  accent: string
+  hero: string
+  gallery: string[]
+  introImage?: string
+  closingImage?: string
+  sectionImages?: Record<number, string>
+}> = {
   beigorri: {
     accent: '#2c6c4a',
-    hero: '/img/beigorri-02.jpg',
-    gallery: ['/img/beigorri-01.jpg', '/img/beigorri-03.jpg', '/img/beigorri-04.jpg', '/img/beigorri-02.jpg'],
+    hero: '/img/beigorri/portada.jpg',
+    gallery: [],
+    introImage: '/img/beigorri/concepto.jpg',
+    closingImage: '/img/beigorri/cierre.jpg',
+    sectionImages: { 1: '/img/beigorri/tarifas.jpg', 2: '/img/beigorri/horarios.jpg', 3: '/img/beigorri/contacto.jpg' },
   },
   plazaola: {
     accent: '#cf762b',
@@ -16,10 +26,12 @@ export const ACTIVITY_META = {
   },
   larraun: {
     accent: '#1d5470',
-    hero: '/img/plazaola-03.jpg',
-    gallery: [] as string[],
+    hero: '/img/larraun/portada.jpg',
+    gallery: [],
+    introImage: '/img/larraun/concepto.jpg',
+    sectionImages: { 2: '/img/larraun/equipo.jpg', 3: '/img/larraun/precaucion.jpg' },
   },
-} as const
+}
 
 export const WA_MESSAGES: Record<ActivityId, Record<Lang, string>> = {
   beigorri: {
@@ -124,7 +136,7 @@ export const HOME_CONTENT: Record<Lang, {
           tagline: 'Tirolinas y juegos entre robles centenarios',
           desc: 'El primer parque de aventura de la península, en el robledal de Aritzalde. 4 circuitos a distintas alturas con tirolinas y juegos que llevan nombres de la mitología vasca: Galtzagorri, Jentila, Sorgina y Ortzi.',
           facts: [{ label: 'Duración', value: '2 h' }, { label: 'Circuitos', value: '4 recorridos' }, { label: 'Edad', value: 'Desde peques' }],
-          priceFrom: '22 €', priceUnit: '/ persona', cta: 'Más información',
+          priceFrom: '12 €', priceUnit: '/ persona', cta: 'Más información',
           waMessage: 'Hola, me interesa el parque de aventura Beigorri. ¿Me dais más información?',
         },
         {
@@ -191,7 +203,7 @@ export const HOME_CONTENT: Record<Lang, {
           tagline: 'Tirolinak eta jolasak haritz handien artean',
           desc: 'Penintsulako lehen abentura parkea, Aritzaldeko hariztian. 4 ibilbide altuera desberdinetan, tirolinekin eta euskal mitologiako izenak dituzten jolasekin: Galtzagorri, Jentila, Sorgina eta Ortzi.',
           facts: [{ label: 'Iraupena', value: '2 ordu' }, { label: 'Ibilbideak', value: '4 ibilbide' }, { label: 'Adina', value: 'Txikietatik' }],
-          priceFrom: '22 €', priceUnit: '/ pertsona', cta: 'Informazio gehiago',
+          priceFrom: '12 €', priceUnit: '/ pertsona', cta: 'Informazio gehiago',
           waMessage: 'Kaixo, Beigorri abentura parkea interesatzen zait. Informazio gehiago emango didazue?',
         },
         {
@@ -258,7 +270,7 @@ export const HOME_CONTENT: Record<Lang, {
           tagline: 'Ziplines and games among century-old oaks',
           desc: 'The first adventure park on the Iberian Peninsula, set in the Aritzalde oak forest. 4 courses at different heights with ziplines and games named after Basque mythology: Galtzagorri, Jentila, Sorgina and Ortzi.',
           facts: [{ label: 'Duration', value: '2 h' }, { label: 'Courses', value: '4 routes' }, { label: 'Age', value: 'From little ones' }],
-          priceFrom: '€22', priceUnit: '/ person', cta: 'More info',
+          priceFrom: '€12', priceUnit: '/ person', cta: 'More info',
           waMessage: 'Hi, I am interested in the Beigorri adventure park. Could you send me more info?',
         },
         {
@@ -300,13 +312,20 @@ export const ACTIVITY_DETAIL: Record<ActivityId, Record<Lang, {
   hero: { kicker: string; title: string; subtitle: string }
   facts: { label: string; value: string }[]
   intro: string
-  sections: { title: string; text?: string; bullets?: string[]; rows?: { label: string; value: string }[]; note?: string }[]
+  sections: {
+    title: string
+    text?: string
+    bullets?: string[]
+    rows?: { label: string; value: string }[]
+    priceTable?: { headConcept: string; headGeneral: string; headReduced: string; rows: { concept: string; general: string; reduced: string }[] }
+    note?: string
+  }[]
 }>> = {
   beigorri: {
     es: {
-      hero: { kicker: 'Parque de aventura · Lekunberri', title: 'Beigorri Abentura Parkea', subtitle: 'Tirolinas y juegos en altura entre los robles del hayedo de Aritzalde.' },
-      facts: [{ label: 'Duración', value: '2 h' }, { label: 'Circuitos', value: '4' }, { label: 'Desde', value: '22 € / persona' }, { label: 'Temporada', value: '28 mar – 1 nov' }],
-      intro: 'En el robledal de Aritzalde de Lekunberri, a medio camino entre Pamplona y San Sebastián, se encuentra Beigorri: el primer parque de aventura construido en la península ibérica (2001). En 2019 se renovaron todos los recorridos y se actualizó el sistema de seguridad con línea de vida continua en cada circuito. Hoy ofrece 4 circuitos a distintas alturas entre robles, con tirolinas y juegos que ponen a prueba la escalada, el equilibrio, la coordinación, la agilidad, la precisión y el agarre.',
+      hero: { kicker: 'Parque de aventura · Lekunberri', title: 'Beigorri Abentura Parkea', subtitle: 'Tirolinas, juegos y desafíos entre los robles de Aritzalde.' },
+      facts: [{ label: 'Duración', value: '2 h' }, { label: 'Circuitos', value: '4' }, { label: 'Desde', value: '12 € / persona' }, { label: 'Temporada', value: '28 mar – 1 nov' }],
+      intro: 'El Parque de Aventura Beigorri, deidad mitológica, situado en la localidad de Lekunberri, a medio camino entre Pamplona y San Sebastián, fue el primer parque de aventura construido en la península ibérica en 2001. En la actualidad contamos con 4 circuitos completamente nuevos (2019) protegidos mediante un sistema de seguridad con línea de vida continua con polea entre hermosos y majestuosos robles. Los diferentes recorridos y desafíos pondrán a prueba nuestras habilidades físicas, técnicas y emocionales con diferentes juegos de equilibrio, coordinación, agilidad, precisión, trepa y tirolinas.',
       sections: [
         {
           title: 'Los 4 circuitos',
@@ -321,23 +340,35 @@ export const ACTIVITY_DETAIL: Record<ActivityId, Record<Lang, {
         },
         {
           title: 'Tarifas',
-          rows: [{ label: 'Todos los circuitos (2 h)', value: '22,00 € / persona' }, { label: 'Un único circuito (~20 min)', value: '14,00 € / persona' }],
-          note: 'IVA (21 %) incluido. Empadronados/as en Lekunberri: 2 € de descuento. Grupos de 20+: 2 € de descuento por persona.',
+          priceTable: {
+            headConcept: 'Concepto', headGeneral: 'General', headReduced: 'Reducida*',
+            rows: [
+              { concept: 'Todos los circuitos (2 h)', general: '22,00 €', reduced: '20,00 €' },
+              { concept: 'Un único circuito (~20 min)', general: '14,00 €', reduced: '12,00 €' },
+            ],
+          },
+          note: 'Precios por persona · IVA (21 %) incluido. *Tarifa reducida (–2 € por persona) para personas empadronadas en Lekunberri y para grupos de 20 personas o más.',
         },
         {
           title: 'Temporada y horario 2026',
-          bullets: ['Temporada: del 28 de marzo al 1 de noviembre de 2026.', 'Abril, mayo, junio, julio, septiembre y octubre: fines de semana y festivos.', 'Agosto: todos los días.', 'Grupos de más de 10 personas: cualquier día del año con reserva.', 'Horario: mañanas de 10:00 a 13:00 · tardes de 16:00 a 19:00.'],
+          bullets: [
+            'Temporada: del 28 de marzo al 1 de noviembre de 2026.',
+            'Abril, mayo, junio, septiembre y octubre: fines de semana y festivos.',
+            'Julio y agosto: abrimos miércoles, jueves, viernes, sábado y domingo (lunes y martes cerrados).',
+            'Grupos de más de 10 personas: cualquier día del año con reserva previa.',
+            'Horario: mañanas de 10:00 a 13:00 · tardes de 16:00 a 19:00.',
+          ],
         },
         {
           title: 'Información y reservas',
-          bullets: ['Teléfono: 689 222 475 / 621 283 429', 'Email: info@edplusservicios.com / beigorrilekunberri@gmail.com'],
+          bullets: ['Teléfono: 689 222 475 / 621 283 429', 'Email: info@aralarabentura.eus / beigorrilekunberri@gmail.com / info@edplusservicios.com'],
         },
       ],
     },
     eu: {
-      hero: { kicker: 'Abentura parkea · Lekunberri', title: 'Beigorri Abentura Parkea', subtitle: 'Tirolinak eta jolasak altueran, Aritzaldeko hariztiko haritzen artean.' },
-      facts: [{ label: 'Iraupena', value: '2 ordu' }, { label: 'Ibilbideak', value: '4' }, { label: 'Hemendik', value: '22 € / pertsona' }, { label: 'Denboraldia', value: 'Mar. 28 – Aza. 1' }],
-      intro: 'Lekunberriko Aritzaldeko hariztian, Iruñea eta Donostia erdibidean, Beigorri dago: iberiar penintsulan eraikitako lehen abentura parkea (2001). 2019an ibilbide guztiak berritu ziren eta segurtasun-sistema eguneratu zen. Gaur egun 4 ibilbide ditu altuera desberdinetan, tirolinekin eta hainbat trebetasun eskatzen dituzten jolasekin.',
+      hero: { kicker: 'Abentura parkea · Lekunberri', title: 'Beigorri Abentura Parkea', subtitle: 'Tirolinak, jolasak eta desafioak Aritzaldeko haritzen artean.' },
+      facts: [{ label: 'Iraupena', value: '2 ordu' }, { label: 'Ibilbideak', value: '4' }, { label: 'Hemendik', value: '12 € / pertsona' }, { label: 'Denboraldia', value: 'Mar. 28 – Aza. 1' }],
+      intro: 'Beigorri Abentura Parkea —mitologiako jainko bat— Lekunberrin dago, Iruñea eta Donostia erdibidean, eta iberiar penintsulan eraikitako lehen abentura parkea izan zen, 2001ean. Gaur egun 4 ibilbide erabat berri ditugu (2019), bizi-lerro jarraitu eta poleadun segurtasun-sistema batez babestuta, haritz eder eta handien artean. Ibilbide eta desafio desberdinek gure gaitasun fisiko, tekniko eta emozionalak jarriko dituzte proban: oreka, koordinazio, arintasun, zehaztasun, igoera eta tirolina jolasekin.',
       sections: [
         {
           title: 'Lau ibilbideak',
@@ -352,23 +383,35 @@ export const ACTIVITY_DETAIL: Record<ActivityId, Record<Lang, {
         },
         {
           title: 'Tarifak',
-          rows: [{ label: 'Ibilbide guztiak (2 ordu)', value: '22,00 € / pertsona' }, { label: 'Ibilbide bakarra (~20 min)', value: '14,00 € / pertsona' }],
-          note: 'BEZa (% 21) barne. Lekunberrin erroldatuak: 2 €-ko deskontua. 20 lagun edo gehiagoko taldeak: 2 €-ko deskontua pertsonako.',
+          priceTable: {
+            headConcept: 'Kontzeptua', headGeneral: 'Orokorra', headReduced: 'Murriztua*',
+            rows: [
+              { concept: 'Ibilbide guztiak (2 ordu)', general: '22,00 €', reduced: '20,00 €' },
+              { concept: 'Ibilbide bakarra (~20 min)', general: '14,00 €', reduced: '12,00 €' },
+            ],
+          },
+          note: 'Prezioak pertsonako · BEZa (% 21) barne. *Tarifa murriztua (–2 € pertsonako) Lekunberrin erroldatutako pertsonentzat eta 20 lagun edo gehiagoko taldeentzat.',
         },
         {
           title: '2026ko denboraldia eta ordutegia',
-          bullets: ['Denboraldia: 2026ko martxoaren 28tik azaroaren 1era.', 'Apirila, maiatza, ekaina, uztaila, iraila eta urria: asteburuetan eta jaiegunetan.', 'Abuztua: egunero.', '10 lagunetik gorako taldeak: urteko edozein egunetan, erreserbarekin.', 'Ordutegia: goizez 10:00–13:00 · arratsaldez 16:00–19:00.'],
+          bullets: [
+            'Denboraldia: 2026ko martxoaren 28tik azaroaren 1era.',
+            'Apirila, maiatza, ekaina, iraila eta urria: asteburuetan eta jaiegunetan.',
+            'Uztaila eta abuztua: asteazkena, osteguna, ostirala, larunbata eta igandea irekitzen dugu (astelehena eta asteartea itxita).',
+            '10 lagunetik gorako taldeak: urteko edozein egunetan, aldez aurreko erreserbarekin.',
+            'Ordutegia: goizez 10:00–13:00 · arratsaldez 16:00–19:00.',
+          ],
         },
         {
           title: 'Informazioa eta erreserbak',
-          bullets: ['Telefonoa: 689 222 475 / 621 283 429', 'Emaila: info@edplusservicios.com / beigorrilekunberri@gmail.com'],
+          bullets: ['Telefonoa: 689 222 475 / 621 283 429', 'Emaila: info@aralarabentura.eus / beigorrilekunberri@gmail.com / info@edplusservicios.com'],
         },
       ],
     },
     en: {
-      hero: { kicker: 'Adventure park · Lekunberri', title: 'Beigorri Abentura Parkea', subtitle: 'Ziplines and high-ropes games among the oaks of the Aritzalde forest.' },
-      facts: [{ label: 'Duration', value: '2 h' }, { label: 'Courses', value: '4' }, { label: 'From', value: '€22 / person' }, { label: 'Season', value: '28 Mar – 1 Nov' }],
-      intro: 'In the Aritzalde oak forest of Lekunberri, halfway between Pamplona and San Sebastián, you will find Beigorri: the first adventure park built on the Iberian Peninsula (2001). In 2019 every course was renewed and the safety system upgraded with a continuous lifeline on each route. Today it offers 4 courses at different heights among the oaks, with ziplines and games that test climbing, balance, coordination, agility, precision and grip.',
+      hero: { kicker: 'Adventure park · Lekunberri', title: 'Beigorri Abentura Parkea', subtitle: 'Ziplines, games and challenges among the oaks of Aritzalde.' },
+      facts: [{ label: 'Duration', value: '2 h' }, { label: 'Courses', value: '4' }, { label: 'From', value: '€12 / person' }, { label: 'Season', value: '28 Mar – 1 Nov' }],
+      intro: 'Beigorri Adventure Park —a mythological deity— sits in the village of Lekunberri, halfway between Pamplona and San Sebastián, and was the first adventure park built on the Iberian Peninsula, back in 2001. Today we have 4 completely new courses (2019), protected by a safety system with a continuous pulley lifeline, among beautiful, majestic oaks. The different routes and challenges will test your physical, technical and emotional skills with games of balance, coordination, agility, precision, climbing and ziplines.',
       sections: [
         {
           title: 'The four courses',
@@ -383,97 +426,390 @@ export const ACTIVITY_DETAIL: Record<ActivityId, Record<Lang, {
         },
         {
           title: 'Prices',
-          rows: [{ label: 'All courses (2 h)', value: '€22.00 / person' }, { label: 'A single course (~20 min)', value: '€14.00 / person' }],
-          note: 'VAT (21%) included. Lekunberri residents: €2 discount. Groups of 20+: €2 discount per person.',
+          priceTable: {
+            headConcept: 'Item', headGeneral: 'Standard', headReduced: 'Reduced*',
+            rows: [
+              { concept: 'All courses (2 h)', general: '€22.00', reduced: '€20.00' },
+              { concept: 'A single course (~20 min)', general: '€14.00', reduced: '€12.00' },
+            ],
+          },
+          note: 'Prices per person · VAT (21%) included. *Reduced rate (–€2 per person) for Lekunberri residents and groups of 20 or more.',
         },
         {
           title: '2026 season & opening hours',
-          bullets: ['Season: from 28 March to 1 November 2026.', 'April, May, June, July, September and October: weekends and public holidays.', 'August: every day.', 'Groups of 10+ people: any day of the year by reservation.', 'Hours: mornings 10:00–13:00 · afternoons 16:00–19:00.'],
+          bullets: [
+            'Season: from 28 March to 1 November 2026.',
+            'April, May, June, September and October: weekends and public holidays.',
+            'July and August: open Wednesday, Thursday, Friday, Saturday and Sunday (Monday and Tuesday closed).',
+            'Groups of 10+ people: any day of the year by prior reservation.',
+            'Hours: mornings 10:00–13:00 · afternoons 16:00–19:00.',
+          ],
         },
         {
           title: 'Information & bookings',
-          bullets: ['Phone: +34 689 222 475 / +34 621 283 429', 'Email: info@edplusservicios.com / beigorrilekunberri@gmail.com'],
+          bullets: ['Phone: +34 689 222 475 / +34 621 283 429', 'Email: info@aralarabentura.eus / beigorrilekunberri@gmail.com / info@edplusservicios.com'],
         },
       ],
     },
   },
   plazaola: {
     es: {
-      hero: { kicker: 'Alquiler de bicis · Vía Verde', title: 'Plazaola Biziz Bizi', subtitle: 'Recorre en bici la primera vía verde de España: 78 km de túneles, puentes y bosque.' },
+      hero: { kicker: 'Alquiler de bicis · Vía Verde', title: 'Plazaola Biziz Bizi', subtitle: 'Recorre en bici la primera vía verde de la península: 78 km de túneles, puentes y bosques exuberantes.' },
       facts: [{ label: 'Bicis', value: 'MTB y E-MTB' }, { label: 'Vía Verde', value: '78 km' }, { label: 'Desde', value: '23 € / media jornada' }, { label: 'Incluye', value: 'Seguro y kit' }],
-      intro: 'Plazaola Biziz Bizi nace para poner en valor la bicicleta como medio de transporte sostenible y una forma más tranquila de descubrir el territorio: su patrimonio, cultura, paisajes y gentes. Nuestra sede está en el robledal de Aritzalde de Lekunberri, junto al Parque de Aventura Beigorri y a un vagón habilitado junto a la antigua estación del Plazaola.',
+      intro: 'Plazaola Biziz Bizi es un Centro Cicloturista que quiere poner en valor la bicicleta como medio de transporte sostenible y una forma diferente de descubrir el territorio: el patrimonio, la cultura, las tradiciones, los paisajes, el medioambiente y las personas que lo habitan. Nos encontramos en el antiguo matadero de Lekunberri, junto al robledal de Aritzalde y al Parque de Aventura Beigorri.',
       sections: [
-        { title: 'Nuestros servicios', bullets: ['Alquiler de bicicletas (convencionales y eléctricas) y de complementos.', 'Transporte de personas y bicicletas.', 'Taller para pequeñas averías y reposición de material.', 'Limpieza y guardado de bicicletas.', 'Rutas guiadas, tracks y viajes en bicicleta.', 'Asesoramiento, formación, talleres y eventos.'] },
+        {
+          title: 'Nuestros servicios',
+          bullets: [
+            'Alquiler de bicicletas: convencionales, eléctricas y adaptadas (triciclo adaptado para viajerxs y handbikes para sillas de ruedas).',
+            'Alquiler de complementos: cascos, luces, sillitas, parrillas, alforjas, etc.',
+            'Transporte de personas y bicicletas.',
+            'Rutas guiadas, tracks y viajes en bicicleta.',
+            'Taller para pequeñas averías y reposición de material.',
+            'Espacio seguro de guarderío de bicicletas y punto de limpieza.',
+            'Servicios de duchas y baño.',
+            'Asesoramiento, formación, talleres y eventos.',
+          ],
+        },
         {
           title: 'Tarifas de alquiler · verano 2026',
-          rows: [{ label: 'Convencional (MTB) · media jornada (máx. 3 h)', value: '23,00 €' }, { label: 'Convencional (MTB) · jornada completa (máx. 7 h)', value: '33,00 €' }, { label: 'Eléctrica (E-MTB) · media jornada (máx. 3 h)', value: '33,00 €' }, { label: 'Eléctrica (E-MTB) · jornada completa (máx. 7 h)', value: '53,00 €' }],
+          rows: [
+            { label: 'Convencional (MTB) · media jornada (máx. 3 h)', value: '23,00 €' },
+            { label: 'Convencional (MTB) · jornada completa (máx. 7 h)', value: '33,00 €' },
+            { label: 'Eléctrica (E-MTB) · media jornada (máx. 3 h)', value: '33,00 €' },
+            { label: 'Eléctrica (E-MTB) · jornada completa (máx. 7 h)', value: '53,00 €' },
+          ],
           note: 'Incluye: bicicleta revisada y limpia, kit para pinchazos y seguro de accidentes. Casco obligatorio. Horario: 10:00–13:00 y 16:00–19:00.',
         },
-        { title: 'Complementos', rows: [{ label: 'Casco (obligatorio)', value: '2,00 €' }, { label: 'Luces para los túneles', value: '3,00 €' }, { label: 'Bidón de agua', value: '1,00 €' }, { label: 'Silla porta-niños/as', value: '8,00 €' }, { label: 'Parrilla porta-equipajes', value: '8,00 €' }] },
-        { title: 'Transporte de personas y bicis', text: 'Te llevamos al punto de inicio para que disfrutes del recorrido y vuelvas sin complicaciones (hasta 4 personas y 14 bicicletas):', rows: [{ label: 'Donostia – Lekunberri', value: '80 € + 5 €/bici' }, { label: 'Pamplona/Iruña – Lekunberri', value: '60 € + 5 €/bici' }, { label: 'Andoain – Lekunberri', value: '60 € + 5 €/bici' }, { label: 'Leitza / Irurtzun – Lekunberri', value: '30 € + 5 €/bici' }] },
-        { title: 'La Vía Verde del Plazaola', text: 'Primera vía verde de España (1989), une Pamplona con Andoain a lo largo de 77,2 km entre Navarra y Gipuzkoa. Discurre por el trazado del antiguo «tren txiki» que llegó a unir Iruña y Donostia y funcionó hasta 1953.', bullets: ['78 km balizados, zona libre de tráfico, con tramos aptos para movilidad reducida.', '53 túneles (algunos sin iluminar): se recomienda llevar luz.', 'Lleva ropa de abrigo/agua para los túneles, sobre todo el de Uitzi (2,7 km).', 'Hay zonas sin cobertura móvil. Atención a la meteorología de montaña.'], note: 'Condiciones: se solicita tarjeta de crédito como fianza (400 €) y saber montar en bicicleta. Más información en plazaola.eus.' },
+        {
+          title: 'Complementos',
+          rows: [
+            { label: 'Casco (obligatorio)', value: '2,00 €' },
+            { label: 'Luces para los túneles', value: '3,00 €' },
+            { label: 'Bidón de agua', value: '1,00 €' },
+            { label: 'Silla porta-niños/as', value: '8,00 €' },
+            { label: 'Parrilla porta-equipajes', value: '8,00 €' },
+          ],
+        },
+        {
+          title: 'Transporte de personas y bicis',
+          text: 'Te llevamos al punto de inicio para que disfrutes del recorrido y vuelvas sin complicaciones (hasta 4 personas y 14 bicicletas):',
+          rows: [
+            { label: 'Donostia – Lekunberri', value: '80 € + 5 €/bici' },
+            { label: 'Pamplona/Iruña – Lekunberri', value: '60 € + 5 €/bici' },
+            { label: 'Andoain – Lekunberri', value: '60 € + 5 €/bici' },
+            { label: 'Leitza / Irurtzun – Lekunberri', value: '30 € + 5 €/bici' },
+          ],
+        },
+        {
+          title: 'La Vía Verde del Plazaola',
+          text: 'Primera vía verde de España (1989), conecta Iruñea-Pamplona con Andoain a lo largo de 77,2 km entre Navarra y Gipuzkoa aprovechando el antiguo trazado del «tren txiki». Y, en otros casi 20 kilómetros, llegamos hasta Donostia a través de una red de carriles bici o bidegorris.',
+          bullets: [
+            '78 km balizados, zona libre de tráfico, con tramos aptos para movilidad reducida (+20 km hasta Donostia).',
+            '53 túneles (algunos sin iluminar): se recomienda llevar luz.',
+            'Lleva ropa de abrigo/agua para los túneles, sobre todo el de Uitzi (2,7 km).',
+            'Hay zonas sin cobertura móvil.',
+            'Atención a la meteorología de montaña.',
+          ],
+          note: 'Condiciones: consultar el pliego de condiciones para el alquiler y reserva de bicicletas y transporte. Otros itinerarios: vuelta por la sierra de Aralar.',
+        },
+        {
+          title: 'Información y reservas',
+          bullets: ['Teléfono: 689 222 475', 'Email: info@aralarabentura.eus / info@edplusservicios.com'],
+        },
       ],
     },
     eu: {
-      hero: { kicker: 'Bizikleta-alokairua · Bide Berdea', title: 'Plazaola Biziz Bizi', subtitle: 'Egin bizikletaz Espainiako lehen bide berdea: 78 km tunel, zubi eta baso.' },
+      hero: { kicker: 'Bizikleta-alokairua · Bide Berdea', title: 'Plazaola Biziz Bizi', subtitle: 'Egin bizikletaz penintsulako lehen bide berdea: 78 km tunel, zubi eta baso oparo.' },
       facts: [{ label: 'Bizikletak', value: 'MTB eta E-MTB' }, { label: 'Bide Berdea', value: '78 km' }, { label: 'Hemendik', value: '23 € / lanaldi-erdia' }, { label: 'Barne', value: 'Asegurua eta kita' }],
-      intro: 'Plazaola Biziz Bizi bizikleta garraiobide jasangarri gisa balioan jartzeko sortu da, eta lurraldea modu lasaiago batean ezagutzeko. Gure egoitza Lekunberriko Aritzaldeko hariztian dago, Beigorri Abentura Parkearen ondoan eta Plazaolako geltoki zaharraren ondoko bagoi batean.',
+      intro: 'Plazaola Biziz Bizi Zikloturismo Zentro bat da, bizikleta garraiobide jasangarri gisa eta lurraldea modu ezberdinean ezagutzeko modu gisa balioan jarri nahi duena: ondarea, kultura, tradizioak, paisaiak, ingurumena eta bertan bizi diren pertsonak. Lekunberriko antzinako hiltegian gaude, Aritzaldeko hariztiaren eta Beigorri Abentura Parkearen ondoan.',
       sections: [
-        { title: 'Gure zerbitzuak', bullets: ['Bizikleten (arruntak eta elektrikoak) eta osagarrien alokairua.', 'Pertsonen eta bizikleten garraioa.', 'Tailerra matxura txikietarako eta materiala berritzeko.', 'Bizikleten garbiketa eta gordetzea.', 'Gidatutako ibilbideak, track-ak eta bizikleta-bidaiak.', 'Aholkularitza, prestakuntza, tailerrak eta ekitaldiak.'] },
-        { title: 'Alokairu-tarifak · 2026ko uda', rows: [{ label: 'Arrunta (MTB) · lanaldi-erdia (geh. 3 ordu)', value: '23,00 €' }, { label: 'Arrunta (MTB) · lanaldi osoa (geh. 7 ordu)', value: '33,00 €' }, { label: 'Elektrikoa (E-MTB) · lanaldi-erdia (geh. 3 ordu)', value: '33,00 €' }, { label: 'Elektrikoa (E-MTB) · lanaldi osoa (geh. 7 ordu)', value: '53,00 €' }], note: 'Barne: bizikleta berrikusia eta garbia, ziztaden kita eta istripu-asegurua. Kaskoa derrigorrezkoa. Ordutegia: 10:00–13:00 eta 16:00–19:00.' },
-        { title: 'Osagarriak', rows: [{ label: 'Kaskoa (derrigorrezkoa)', value: '2,00 €' }, { label: 'Argiak tuneletarako', value: '3,00 €' }, { label: 'Ur-bidoia', value: '1,00 €' }, { label: 'Haurrentzako eserlekua', value: '8,00 €' }, { label: 'Ekipaje-euskarria', value: '8,00 €' }] },
-        { title: 'Pertsonen eta bizikleten garraioa', text: 'Abiapuntura eramaten zaitugu (gehienez 4 pertsona eta 14 bizikleta):', rows: [{ label: 'Donostia – Lekunberri', value: '80 € + 5 €/bizik.' }, { label: 'Iruñea – Lekunberri', value: '60 € + 5 €/bizik.' }, { label: 'Andoain – Lekunberri', value: '60 € + 5 €/bizik.' }, { label: 'Leitza / Irurtzun – Lekunberri', value: '30 € + 5 €/bizik.' }] },
-        { title: 'Plazaolako Bide Berdea', text: 'Espainiako lehen bide berdea (1989), Iruñea eta Andoain lotzen ditu 77,2 km-tan zehar. «Tren txikiaren» ibilbidetik doa; Iruñea eta Donostia lotzera iritsi zen eta 1953ra arte funtzionatu zuen.', bullets: ['78 km balizatuta, trafikorik gabe, mugikortasun urriko tarteekin.', '53 tunel (batzuk argirik gabe): argia eramatea gomendatzen da.', 'Eraman arropa epela tuneletarako, batez ere Uitzikoa (2,7 km).', 'Estaldurarik gabeko guneak daude. Kontuz mendiko eguraldiarekin.'], note: 'Baldintzak: kreditu-txartela eskatzen da fidantza gisa (400 €) eta bizikletan ibiltzen jakitea. Informazio gehiago: plazaola.eus.' },
+        {
+          title: 'Gure zerbitzuak',
+          bullets: [
+            'Bizikleta-alokairua: arruntak, elektrikoak eta egokituak (bidaiarientzako triziklo egokitua eta gurpil-aulkietarako handbike-ak).',
+            'Osagarrien alokairua: kaskoak, argiak, aulkitxoak, parrillak, alforjak, etab.',
+            'Pertsonen eta bizikleten garraioa.',
+            'Gidatutako ibilbideak, track-ak eta bizikleta-bidaiak.',
+            'Tailerra matxura txikietarako eta materiala berritzeko.',
+            'Bizikletak gordetzeko gune segurua eta garbiketa-puntua.',
+            'Dutxa eta komun zerbitzuak.',
+            'Aholkularitza, prestakuntza, tailerrak eta ekitaldiak.',
+          ],
+        },
+        {
+          title: 'Alokairu-tarifak · 2026ko uda',
+          rows: [
+            { label: 'Arrunta (MTB) · lanaldi-erdia (geh. 3 ordu)', value: '23,00 €' },
+            { label: 'Arrunta (MTB) · lanaldi osoa (geh. 7 ordu)', value: '33,00 €' },
+            { label: 'Elektrikoa (E-MTB) · lanaldi-erdia (geh. 3 ordu)', value: '33,00 €' },
+            { label: 'Elektrikoa (E-MTB) · lanaldi osoa (geh. 7 ordu)', value: '53,00 €' },
+          ],
+          note: 'Barne: bizikleta berrikusia eta garbia, ziztaden kita eta istripu-asegurua. Kaskoa derrigorrezkoa. Ordutegia: 10:00–13:00 eta 16:00–19:00.',
+        },
+        {
+          title: 'Osagarriak',
+          rows: [
+            { label: 'Kaskoa (derrigorrezkoa)', value: '2,00 €' },
+            { label: 'Argiak tuneletarako', value: '3,00 €' },
+            { label: 'Ur-bidoia', value: '1,00 €' },
+            { label: 'Haurrentzako eserlekua', value: '8,00 €' },
+            { label: 'Ekipaje-euskarria', value: '8,00 €' },
+          ],
+        },
+        {
+          title: 'Pertsonen eta bizikleten garraioa',
+          text: 'Abiapuntura eramaten zaitugu (gehienez 4 pertsona eta 14 bizikleta):',
+          rows: [
+            { label: 'Donostia – Lekunberri', value: '80 € + 5 €/bizik.' },
+            { label: 'Iruñea – Lekunberri', value: '60 € + 5 €/bizik.' },
+            { label: 'Andoain – Lekunberri', value: '60 € + 5 €/bizik.' },
+            { label: 'Leitza / Irurtzun – Lekunberri', value: '30 € + 5 €/bizik.' },
+          ],
+        },
+        {
+          title: 'Plazaolako Bide Berdea',
+          text: 'Espainiako lehen bide berdea (1989), Iruñea eta Andoain lotzen ditu 77,2 km-tan zehar, Nafarroa eta Gipuzkoa artean, «tren txikiaren» antzinako trazadura aprobetxatuz. Eta, ia beste 20 kilometrotan, Donostiaraino iristen gara bidegorri-sare baten bidez.',
+          bullets: [
+            '78 km balizatuta, trafikorik gabe, mugikortasun urriko tarteekin (+20 km Donostiaraino).',
+            '53 tunel (batzuk argirik gabe): argia eramatea gomendatzen da.',
+            'Eraman arropa epela tuneletarako, batez ere Uitzikoa (2,7 km).',
+            'Estaldurarik gabeko guneak daude.',
+            'Kontuz mendiko eguraldiarekin.',
+          ],
+          note: 'Baldintzak: kontsultatu bizikleten eta garraioaren alokairu eta erreserbarako baldintza-agiria. Beste ibilbide batzuk: Aralar mendizerraren bira.',
+        },
+        {
+          title: 'Informazioa eta erreserbak',
+          bullets: ['Telefonoa: 689 222 475', 'Emaila: info@aralarabentura.eus / info@edplusservicios.com'],
+        },
       ],
     },
     en: {
-      hero: { kicker: 'Bike rental · Greenway', title: 'Plazaola Biziz Bizi', subtitle: "Ride Spain's first greenway by bike: 78 km of tunnels, bridges and forest." },
+      hero: { kicker: 'Bike rental · Greenway', title: 'Plazaola Biziz Bizi', subtitle: "Ride the peninsula's first greenway by bike: 78 km of tunnels, bridges and lush forest." },
       facts: [{ label: 'Bikes', value: 'MTB & E-MTB' }, { label: 'Greenway', value: '78 km' }, { label: 'From', value: '€23 / half day' }, { label: 'Includes', value: 'Insurance & kit' }],
-      intro: 'Plazaola Biziz Bizi was created to champion the bicycle as a sustainable means of transport and a calmer way to discover the area: its heritage, culture, landscapes and people. Our base is in the Aritzalde oak forest of Lekunberri, next to the Beigorri Adventure Park and a converted railway carriage beside the old Plazaola station.',
+      intro: 'Plazaola Biziz Bizi is a Cycle-Tourism Centre that aims to champion the bicycle as a sustainable means of transport and a different way to discover the area: its heritage, culture, traditions, landscapes, environment and the people who live here. We are based in the old slaughterhouse of Lekunberri, next to the Aritzalde oak forest and the Beigorri Adventure Park.',
       sections: [
-        { title: 'Our services', bullets: ['Bike rental (standard and electric) and accessories.', 'Transport of people and bikes.', 'Workshop for small repairs and spare parts.', 'Bike cleaning and storage.', 'Guided routes, GPS tracks and cycling trips.', 'Advice, training, workshops and events.'] },
-        { title: 'Rental prices · summer 2026', rows: [{ label: 'Standard (MTB) · half day (max. 3 h)', value: '€23.00' }, { label: 'Standard (MTB) · full day (max. 7 h)', value: '€33.00' }, { label: 'Electric (E-MTB) · half day (max. 3 h)', value: '€33.00' }, { label: 'Electric (E-MTB) · full day (max. 7 h)', value: '€53.00' }], note: 'Includes: a serviced, clean bike, a puncture kit and accident insurance. Helmet mandatory. Hours: 10:00–13:00 and 16:00–19:00.' },
-        { title: 'Accessories', rows: [{ label: 'Helmet (mandatory)', value: '€2.00' }, { label: 'Lights for the tunnels', value: '€3.00' }, { label: 'Water bottle', value: '€1.00' }, { label: 'Child seat', value: '€8.00' }, { label: 'Luggage rack', value: '€8.00' }] },
-        { title: 'Transport for people & bikes', text: 'We take you to the starting point so you can enjoy the route and return hassle-free (up to 4 people and 14 bikes):', rows: [{ label: 'San Sebastián – Lekunberri', value: '€80 + €5/bike' }, { label: 'Pamplona – Lekunberri', value: '€60 + €5/bike' }, { label: 'Andoain – Lekunberri', value: '€60 + €5/bike' }, { label: 'Leitza / Irurtzun – Lekunberri', value: '€30 + €5/bike' }] },
-        { title: 'The Plazaola Greenway', text: "Spain's first greenway (1989), it links Pamplona with Andoain over 77.2 km between Navarre and Gipuzkoa. It follows the route of the old \"little train\" that once linked Pamplona and San Sebastián and ran until 1953.", bullets: ['78 waymarked km, traffic-free, with sections suitable for reduced mobility.', '53 tunnels (some unlit): carrying a light is recommended.', 'Bring warm clothing for the tunnels, especially Uitzi (2.7 km).', 'There are spots with no mobile coverage. Mind the mountain weather.'], note: 'Conditions: a credit card is required as a deposit (€400) and you must know how to ride. More info at plazaola.eus.' },
+        {
+          title: 'Our services',
+          bullets: [
+            'Bike rental: standard, electric and adapted (adapted tricycle for riders and handbikes for wheelchair users).',
+            'Accessory rental: helmets, lights, child seats, racks, panniers, etc.',
+            'Transport of people and bikes.',
+            'Guided routes, GPS tracks and cycling trips.',
+            'Workshop for small repairs and spare parts.',
+            'Secure bike storage and a cleaning point.',
+            'Shower and toilet facilities.',
+            'Advice, training, workshops and events.',
+          ],
+        },
+        {
+          title: 'Rental prices · summer 2026',
+          rows: [
+            { label: 'Standard (MTB) · half day (max. 3 h)', value: '€23.00' },
+            { label: 'Standard (MTB) · full day (max. 7 h)', value: '€33.00' },
+            { label: 'Electric (E-MTB) · half day (max. 3 h)', value: '€33.00' },
+            { label: 'Electric (E-MTB) · full day (max. 7 h)', value: '€53.00' },
+          ],
+          note: 'Includes: a serviced, clean bike, a puncture kit and accident insurance. Helmet mandatory. Hours: 10:00–13:00 and 16:00–19:00.',
+        },
+        {
+          title: 'Accessories',
+          rows: [
+            { label: 'Helmet (mandatory)', value: '€2.00' },
+            { label: 'Lights for the tunnels', value: '€3.00' },
+            { label: 'Water bottle', value: '€1.00' },
+            { label: 'Child seat', value: '€8.00' },
+            { label: 'Luggage rack', value: '€8.00' },
+          ],
+        },
+        {
+          title: 'Transport for people & bikes',
+          text: 'We take you to the starting point so you can enjoy the route and return hassle-free (up to 4 people and 14 bikes):',
+          rows: [
+            { label: 'San Sebastián – Lekunberri', value: '€80 + €5/bike' },
+            { label: 'Pamplona – Lekunberri', value: '€60 + €5/bike' },
+            { label: 'Andoain – Lekunberri', value: '€60 + €5/bike' },
+            { label: 'Leitza / Irurtzun – Lekunberri', value: '€30 + €5/bike' },
+          ],
+        },
+        {
+          title: 'The Plazaola Greenway',
+          text: "Spain's first greenway (1989), it links Pamplona with Andoain over 77.2 km between Navarre and Gipuzkoa, following the old route of the \"little train\". And, over almost another 20 km, we reach San Sebastián via a network of bike lanes (bidegorris).",
+          bullets: [
+            '78 waymarked km, traffic-free, with sections suitable for reduced mobility (+20 km to San Sebastián).',
+            '53 tunnels (some unlit): carrying a light is recommended.',
+            'Bring warm clothing for the tunnels, especially Uitzi (2.7 km).',
+            'There are spots with no mobile coverage.',
+            'Mind the mountain weather.',
+          ],
+          note: 'Conditions: see the terms and conditions for bike rental, booking and transport. Other itineraries: a loop around the Aralar mountains.',
+        },
+        {
+          title: 'Information & bookings',
+          bullets: ['Phone: +34 689 222 475', 'Email: info@aralarabentura.eus / info@edplusservicios.com'],
+        },
       ],
     },
   },
   larraun: {
     es: {
-      hero: { kicker: 'Kayak en el río · Larraun', title: 'Larraun Kayak', subtitle: 'Una travesía tranquila por el río Larraun, ideal para familias e iniciación.' },
+      hero: { kicker: 'Kayak en el río · Larraun', title: 'Larraun Kayak', subtitle: 'Una navegación agradable por las tranquilas aguas del río Larraun, ideal para familias e iniciación.' },
       facts: [{ label: 'Duración', value: '3 h (ida y vuelta)' }, { label: 'Dificultad', value: 'Iniciación' }, { label: 'Distancia', value: '4 km aprox.' }, { label: 'Desde', value: '20 € / persona' }],
       intro: 'Una bonita travesía por el río Larraun que permite disfrutar de un paisaje de montaña desde el agua. La navegación se realiza por aguas tranquilas, entre bosques y campas, pasando junto a la Vía Verde del Plazaola. Comienza junto al molino de Alli y llega hasta el azud de Mugiro, muy cerca de la cascada de Ixkier, a la que podemos acercarnos en un corto paseo. Se realiza en kayaks dobles o triples, con guía o por cuenta propia.',
       sections: [
-        { title: 'Información general', rows: [{ label: 'Duración', value: '3 horas (ida y vuelta)' }, { label: 'Dificultad', value: 'Iniciación' }, { label: 'Distancia', value: '4 km (+/-)' }, { label: 'Temporada', value: 'De mayo a octubre' }, { label: 'Recorrido', value: 'De la presa de Alli al azud de Mugiro' }, { label: 'Punto de encuentro', value: 'Parque de Aventura Beigorri (Lekunberri)' }] },
-        { title: 'Tarifas', rows: [{ label: 'De 1 a 6 personas', value: '25,00 € / persona' }, { label: 'De 6 a 12 personas', value: '22,00 € / persona' }, { label: 'De 12 a 20 personas', value: '20,00 € / persona' }, { label: 'Grupos más grandes', value: 'Consultar' }], note: 'Las tarifas no incluyen guía acompañante (consultar). IVA y seguros incluidos.' },
-        { title: 'A tener en cuenta', bullets: ['El recorrido es de ida y vuelta.', 'Es necesario saber nadar.', 'Edad mínima recomendable: 6 años (consultar para menores).', 'No se necesita experiencia previa.', 'Peligrosidad mínima: aguas tranquilas.', 'Consúltanos si alguna persona tiene necesidades especiales.'] },
-        { title: 'Equipamiento y servicios', text: 'La actividad incluye alquiler de embarcaciones y material, guías especializados/as y seguro de RC y accidentes.', bullets: ['Incluido: kayak de 2 y 3 plazas, remo, chaleco salvavidas, neopreno y casco.', 'Obligatorio traer: traje de baño, calzado cerrado o sandalias de río, toalla y ropa de cambio.', 'Recomendable: crema solar, gorra, agua y comida, botiquín personal y móvil.', 'No incluido: guía, transporte durante la actividad, comida/agua y alojamiento.'] },
-        { title: 'Información y reservas', bullets: ['Teléfono: 689 222 475', 'Email: info@edplusservicios.com'] },
+        {
+          title: 'Información general',
+          rows: [
+            { label: 'Duración', value: '3 horas (ida y vuelta)' },
+            { label: 'Dificultad', value: 'Iniciación' },
+            { label: 'Distancia', value: '4 km (+/-)' },
+            { label: 'Temporada', value: 'De mayo a octubre' },
+            { label: 'Recorrido', value: 'De la presa de Alli al azud de Mugiro' },
+            { label: 'Punto de encuentro', value: 'Parque de Aventura Beigorri (Lekunberri)' },
+          ],
+        },
+        {
+          title: 'Tarifas',
+          rows: [
+            { label: 'De 1 a 6 personas', value: '25,00 € / persona' },
+            { label: 'De 6 a 12 personas', value: '22,00 € / persona' },
+            { label: 'De 12 a 20 personas', value: '20,00 € / persona' },
+            { label: 'Grupos más grandes', value: 'Consultar' },
+          ],
+          note: 'Las tarifas no incluyen guía acompañante (consultar). IVA y seguros incluidos.',
+        },
+        {
+          title: 'A tener en cuenta',
+          bullets: [
+            'El recorrido es de ida y vuelta.',
+            'Es necesario saber nadar.',
+            'Edad mínima recomendable: 6 años (consultar para menores).',
+            'No se necesita experiencia previa.',
+            'Aguas tranquilas.',
+            'Consúltanos si alguna persona tiene necesidades especiales.',
+          ],
+        },
+        {
+          title: 'Equipamiento y servicios',
+          text: 'La actividad incluye: kayak de 2 y 3 plazas, remo, chaleco salvavidas, neopreno y casco.',
+          bullets: [
+            'Obligatorio traer: traje de baño, calzado cerrado o sandalias de río, toalla y ropa de cambio.',
+            'Recomendable: crema solar, gorra, agua y comida, botiquín personal y móvil.',
+            'No incluido: guía, transporte durante la actividad, comida/agua y alojamiento.',
+            'Consulta la posibilidad de guía acompañante.',
+          ],
+        },
+        {
+          title: 'Información y reservas',
+          bullets: ['Teléfono: 689 222 475', 'Email: info@aralarabentura.eus'],
+        },
       ],
     },
     eu: {
-      hero: { kicker: 'Kayak ibaian · Larraun', title: 'Larraun Kayak', subtitle: 'Ibilbide lasaia Larraun ibaian, familientzat eta hasiberrientzat aproposa.' },
+      hero: { kicker: 'Kayak ibaian · Larraun', title: 'Larraun Kayak', subtitle: 'Nabigazio atsegina Larraun ibaiaren ur lasaietan, familientzat eta hasiberrientzat aproposa.' },
       facts: [{ label: 'Iraupena', value: '3 ordu (joan-etorria)' }, { label: 'Zailtasuna', value: 'Hasiera' }, { label: 'Distantzia', value: '4 km gutxi gorabehera' }, { label: 'Hemendik', value: '20 € / pertsona' }],
       intro: 'Ibilbide eder bat Larraun ibaian, mendiko paisaiaz uretatik gozatzeko. Nabigazioa ur lasaietan egiten da, baso eta larreen artean, Plazaolako Bide Berdearen ondotik. Alliko errotaren ondoan hasi eta Mugiroko zubiraino iristen da, Ixkierko ur-jauzitik oso gertu. Kayak bikoitz edo hirukoitzetan egiten da, gidariarekin edo nork bere kabuz.',
       sections: [
-        { title: 'Informazio orokorra', rows: [{ label: 'Iraupena', value: '3 ordu (joan-etorria)' }, { label: 'Zailtasuna', value: 'Hasiera' }, { label: 'Distantzia', value: '4 km (+/-)' }, { label: 'Denboraldia', value: 'Maiatzetik urrira' }, { label: 'Ibilbidea', value: 'Alliko presatik Mugiroko zubiraino' }, { label: 'Topagunea', value: 'Beigorri Abentura Parkea (Lekunberri)' }] },
-        { title: 'Tarifak', rows: [{ label: '1–6 pertsona', value: '25,00 € / pertsona' }, { label: '6–12 pertsona', value: '22,00 € / pertsona' }, { label: '12–20 pertsona', value: '20,00 € / pertsona' }, { label: 'Talde handiagoak', value: 'Galdetu' }], note: 'Tarifek ez dute gidari laguna barne hartzen (galdetu). BEZa eta aseguruak barne.' },
-        { title: 'Kontuan hartzekoak', bullets: ['Ibilbidea joan-etorrikoa da.', 'Igeri egiten jakin behar da.', 'Gomendatutako gutxieneko adina: 6 urte (txikiagoentzat, galdetu).', 'Ez da aurretiazko esperientziarik behar.', 'Arrisku minimoa: ur lasaiak.', 'Galdetu behar bereziak dituen norbait badago.'] },
-        { title: 'Ekipamendua eta zerbitzuak', text: 'Jarduerak ontzien eta materialaren alokairua, gidari espezializatuak eta asegurua barne hartzen ditu.', bullets: ['Barne: 2 eta 3 plazako kayaka, arrauna, salbamendu-txalekoa, neoprenoa eta kaskoa.', 'Derrigorrez ekarri: bainujantzia, oinetako itxiak, eskuoihala eta aldatzeko arropa.', 'Gomendagarria: eguzki-krema, txapela, ura eta janaria, botika-kutxa eta mugikorra.', 'Ez dago barne: gidaria, garraioa, janaria/ura eta ostatua.'] },
-        { title: 'Informazioa eta erreserbak', bullets: ['Telefonoa: 689 222 475', 'Emaila: info@edplusservicios.com'] },
+        {
+          title: 'Informazio orokorra',
+          rows: [
+            { label: 'Iraupena', value: '3 ordu (joan-etorria)' },
+            { label: 'Zailtasuna', value: 'Hasiera' },
+            { label: 'Distantzia', value: '4 km (+/-)' },
+            { label: 'Denboraldia', value: 'Maiatzetik urrira' },
+            { label: 'Ibilbidea', value: 'Alliko presatik Mugiroko zubiraino' },
+            { label: 'Topagunea', value: 'Beigorri Abentura Parkea (Lekunberri)' },
+          ],
+        },
+        {
+          title: 'Tarifak',
+          rows: [
+            { label: '1–6 pertsona', value: '25,00 € / pertsona' },
+            { label: '6–12 pertsona', value: '22,00 € / pertsona' },
+            { label: '12–20 pertsona', value: '20,00 € / pertsona' },
+            { label: 'Talde handiagoak', value: 'Galdetu' },
+          ],
+          note: 'Tarifek ez dute gidari laguna barne hartzen (galdetu). BEZa eta aseguruak barne.',
+        },
+        {
+          title: 'Kontuan hartzekoak',
+          bullets: [
+            'Ibilbidea joan-etorrikoa da.',
+            'Igeri egiten jakin behar da.',
+            'Gomendatutako gutxieneko adina: 6 urte (txikiagoentzat, galdetu).',
+            'Ez da aurretiazko esperientziarik behar.',
+            'Ur lasaiak.',
+            'Galdetu behar bereziak dituen norbait badago.',
+          ],
+        },
+        {
+          title: 'Ekipamendua eta zerbitzuak',
+          text: 'Jarduerak hau barne hartzen du: 2 eta 3 plazako kayaka, arrauna, salbamendu-txalekoa, neoprenoa eta kaskoa.',
+          bullets: [
+            'Derrigorrez ekarri: bainujantzia, oinetako itxiak edo ibai-sandaliak, eskuoihala eta aldatzeko arropa.',
+            'Gomendagarria: eguzki-krema, txapela, ura eta janaria, botika-kutxa eta mugikorra.',
+            'Ez dago barne: gidaria, jardueran zeharreko garraioa, janaria/ura eta ostatua.',
+            'Galdetu gidari laguntzailea izateko aukera.',
+          ],
+        },
+        {
+          title: 'Informazioa eta erreserbak',
+          bullets: ['Telefonoa: 689 222 475', 'Emaila: info@aralarabentura.eus'],
+        },
       ],
     },
     en: {
-      hero: { kicker: 'River kayaking · Larraun', title: 'Larraun Kayak', subtitle: 'A calm trip on the river Larraun, ideal for families and beginners.' },
+      hero: { kicker: 'River kayaking · Larraun', title: 'Larraun Kayak', subtitle: 'A pleasant paddle on the calm waters of the river Larraun, ideal for families and beginners.' },
       facts: [{ label: 'Duration', value: '3 h (return)' }, { label: 'Difficulty', value: 'Beginner' }, { label: 'Distance', value: '4 km approx.' }, { label: 'From', value: '€20 / person' }],
       intro: 'A beautiful trip on the river Larraun that lets you enjoy a mountain landscape from the water. You paddle on calm waters between forests and meadows, passing right by the Plazaola Greenway. The route starts beside the Alli mill and reaches the Mugiro dam, very close to the Ixkier waterfall, which you can reach on a short walk. It runs in double or triple kayaks, with a guide or on your own.',
       sections: [
-        { title: 'General information', rows: [{ label: 'Duration', value: '3 hours (return)' }, { label: 'Difficulty', value: 'Beginner' }, { label: 'Distance', value: '4 km (+/-)' }, { label: 'Season', value: 'May to October' }, { label: 'Route', value: 'From the Alli weir to the Mugiro dam' }, { label: 'Meeting point', value: 'Beigorri Adventure Park (Lekunberri)' }] },
-        { title: 'Prices', rows: [{ label: '1 to 6 people', value: '€25.00 / person' }, { label: '6 to 12 people', value: '€22.00 / person' }, { label: '12 to 20 people', value: '€20.00 / person' }, { label: 'Larger groups', value: 'Ask us' }], note: 'Prices do not include an accompanying guide (ask us). VAT and insurance included.' },
-        { title: 'Good to know', bullets: ['The route is there and back.', 'You need to know how to swim.', 'Recommended minimum age: 6 years (ask us about younger children).', 'No previous experience required.', 'Minimal risk: calm waters.', 'Ask us if anyone has special needs.'] },
-        { title: 'Equipment & services', text: 'The activity includes boat and equipment rental, specialised guides and public-liability and accident insurance.', bullets: ['Included: 2- and 3-seat kayak, paddle, life jacket, wetsuit and helmet.', 'Must bring: swimsuit, closed shoes or river sandals, towel and a change of clothes.', 'Recommended: sunscreen, cap, water and food, personal first-aid kit and phone.', 'Not included: guide, transport during the activity, food/water and accommodation.'] },
-        { title: 'Information & bookings', bullets: ['Phone: +34 689 222 475', 'Email: info@edplusservicios.com'] },
+        {
+          title: 'General information',
+          rows: [
+            { label: 'Duration', value: '3 hours (return)' },
+            { label: 'Difficulty', value: 'Beginner' },
+            { label: 'Distance', value: '4 km (+/-)' },
+            { label: 'Season', value: 'May to October' },
+            { label: 'Route', value: 'From the Alli weir to the Mugiro dam' },
+            { label: 'Meeting point', value: 'Beigorri Adventure Park (Lekunberri)' },
+          ],
+        },
+        {
+          title: 'Prices',
+          rows: [
+            { label: '1 to 6 people', value: '€25.00 / person' },
+            { label: '6 to 12 people', value: '€22.00 / person' },
+            { label: '12 to 20 people', value: '€20.00 / person' },
+            { label: 'Larger groups', value: 'Ask us' },
+          ],
+          note: 'Prices do not include an accompanying guide (ask us). VAT and insurance included.',
+        },
+        {
+          title: 'Good to know',
+          bullets: [
+            'The route is there and back.',
+            'You need to know how to swim.',
+            'Recommended minimum age: 6 years (ask us about younger children).',
+            'No previous experience required.',
+            'Calm waters.',
+            'Ask us if anyone has special needs.',
+          ],
+        },
+        {
+          title: 'Equipment & services',
+          text: 'The activity includes: a 2- and 3-seat kayak, paddle, life jacket, wetsuit and helmet.',
+          bullets: [
+            'Must bring: swimsuit, closed shoes or river sandals, towel and a change of clothes.',
+            'Recommended: sunscreen, cap, water and food, personal first-aid kit and phone.',
+            'Not included: guide, transport during the activity, food/water and accommodation.',
+            'Ask us about the option of an accompanying guide.',
+          ],
+        },
+        {
+          title: 'Information & bookings',
+          bullets: ['Phone: +34 689 222 475', 'Email: info@aralarabentura.eus'],
+        },
       ],
     },
   },
@@ -484,7 +820,7 @@ export const CONTACT = {
   phone2: '621 283 429',
   tel1: 'tel:+34689222475',
   tel2: 'tel:+34621283429',
-  email: 'info@edplusservicios.com',
+  email: 'info@aralarabentura.eus',
   area: 'Lekunberri · Sierra de Aralar, Nafarroa',
   wa: (msg: string) => `https://wa.me/34689222475?text=${encodeURIComponent(msg)}`,
 }

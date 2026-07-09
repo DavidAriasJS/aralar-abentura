@@ -177,9 +177,15 @@ function ActivityContent() {
       {/* CONTENT */}
       <section style={{ background: '#f4efe4', padding: 'clamp(3.5rem, 8vw, 6rem) 0' }}>
         <div style={{ maxWidth: 880, margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 3rem)' }}>
-          <p data-reveal="" style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(1.3rem, 1.1rem + 0.9vw, 1.85rem)', lineHeight: 1.5, letterSpacing: '-0.01em', color: '#1d2a21', margin: '0 0 clamp(2.5rem, 6vw, 4rem)' }}>
+          <p data-reveal="" style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 'clamp(1.3rem, 1.1rem + 0.9vw, 1.85rem)', lineHeight: 1.5, letterSpacing: '-0.01em', color: '#1d2a21', margin: `0 0 ${meta.introImage ? 'clamp(2rem, 5vw, 3rem)' : 'clamp(2.5rem, 6vw, 4rem)'}` }}>
             {page.intro}
           </p>
+
+          {meta.introImage && (
+            <div data-reveal="" style={{ margin: '0 0 clamp(2.5rem, 6vw, 4rem)', borderRadius: 6, overflow: 'hidden', aspectRatio: '16 / 9', boxShadow: '0 30px 60px -34px rgba(17,35,26,0.5)' }}>
+              <img src={meta.introImage} alt={page.hero.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            </div>
+          )}
 
           {page.sections.map((s, i) => (
             <div key={i} data-reveal="" style={{ marginBottom: 'clamp(2.5rem, 6vw, 3.75rem)' }}>
@@ -189,6 +195,12 @@ function ActivityContent() {
                   {s.title}
                 </h2>
               </div>
+
+              {meta.sectionImages?.[i] && (
+                <div style={{ margin: '0 0 1.4rem', borderRadius: 6, overflow: 'hidden', aspectRatio: '16 / 9', boxShadow: '0 24px 48px -30px rgba(17,35,26,0.45)' }}>
+                  <img src={meta.sectionImages[i]} alt={s.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                </div>
+              )}
 
               {s.text && (
                 <p style={{ margin: '0 0 1.2rem', color: '#46554c', lineHeight: 1.65, fontSize: '1.06rem', maxWidth: '64ch' }}>{s.text}</p>
@@ -216,6 +228,29 @@ function ActivityContent() {
                 </dl>
               )}
 
+              {s.priceTable && (
+                <div style={{ margin: '0.4rem 0 0', overflowX: 'auto' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <thead>
+                      <tr>
+                        <th style={{ textAlign: 'left', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6a7a6f', fontWeight: 600, padding: '0 0.9rem 0.65rem 0', borderBottom: '2px solid #d8cfba' }}>{s.priceTable.headConcept}</th>
+                        <th style={{ textAlign: 'right', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6a7a6f', fontWeight: 600, padding: '0 0.9rem 0.65rem', borderBottom: '2px solid #d8cfba', whiteSpace: 'nowrap' }}>{s.priceTable.headGeneral}</th>
+                        <th style={{ textAlign: 'right', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: accent, fontWeight: 700, padding: '0 0 0.65rem 0.9rem', borderBottom: `2px solid ${accent}`, whiteSpace: 'nowrap' }}>{s.priceTable.headReduced}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.priceTable.rows.map((r, j) => (
+                        <tr key={j}>
+                          <td style={{ padding: '0.8rem 0.9rem 0.8rem 0', borderBottom: '1px solid #ddd4c1', color: '#1d2a21', fontWeight: 500 }}>{r.concept}</td>
+                          <td style={{ padding: '0.8rem 0.9rem', borderBottom: '1px solid #ddd4c1', color: '#46554c', textAlign: 'right', whiteSpace: 'nowrap' }}>{r.general}</td>
+                          <td style={{ padding: '0.8rem 0 0.8rem 0.9rem', borderBottom: '1px solid #ddd4c1', color: accent, fontWeight: 700, textAlign: 'right', whiteSpace: 'nowrap' }}>{r.reduced}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
               {s.note && (
                 <p style={{ margin: '1.2rem 0 0', padding: '0.95rem 1.2rem', background: '#ece4d3', borderLeft: `4px solid ${accent}`, borderRadius: '0 8px 8px 0', fontSize: '0.92rem', color: '#46554c', lineHeight: 1.55 }}>
                   {s.note}
@@ -237,6 +272,17 @@ function ActivityContent() {
                   <img src={src} alt={page.hero.title} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* CLOSING IMAGE */}
+      {meta.closingImage && (
+        <section data-reveal="" style={{ background: '#f4efe4', padding: '0 0 clamp(3rem, 7vw, 5rem)' }}>
+          <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(1.25rem, 4vw, 3rem)' }}>
+            <div style={{ borderRadius: 6, overflow: 'hidden', aspectRatio: '21 / 9', boxShadow: '0 34px 66px -34px rgba(17,35,26,0.5)' }}>
+              <img src={meta.closingImage} alt={page.hero.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
           </div>
         </section>

@@ -175,7 +175,7 @@ export default function HomePage() {
           <div style={{ display: 'grid', gap: 'clamp(3.5rem, 8vw, 6.5rem)' }}>
             {t.activities.items.map((item, i) => {
               const accent = ACCENT_COLORS[i]
-              const imgSrc = i === 0 ? '/img/beigorri-03.jpg' : i === 1 ? '/img/plazaola-01.jpg' : null
+              const imgSrc = i === 0 ? '/img/beigorri/portada.jpg' : i === 1 ? '/img/plazaola-01.jpg' : '/img/larraun/portada.jpg'
               const isReversed = i === 1
               const detailHref = `/aventura/${['beigorri', 'plazaola', 'larraun'][i]}?lang=${lang}`
               // alternate slide direction: left/right/left
@@ -184,15 +184,8 @@ export default function HomePage() {
               return (
                 <article key={i} id={['beigorri', 'plazaola', 'larraun'][i]} className={slideClass} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'clamp(2rem, 5vw, 4.5rem)', alignItems: 'center' }}>
                   {/* image / placeholder */}
-                  <div className="act-img" style={{ order: isReversed ? 2 : undefined, position: 'relative', borderRadius: 4, overflow: 'hidden', aspectRatio: '4 / 3.2', ...(imgSrc ? {} : { background: `${accent}`, backgroundImage: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 14px, transparent 14px 28px)' }) }}>
-                    {imgSrc ? (
-                      <img src={imgSrc} alt={item.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (
-                      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', textAlign: 'center', padding: '1.5rem' }}>
-                        <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.78rem', letterSpacing: '0.08em', color: 'rgba(247,243,234,0.92)' }}>[ FOTO PENDIENTE ]</span>
-                        <span style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: '0.72rem', letterSpacing: '0.04em', color: 'rgba(247,243,234,0.7)', maxWidth: '24ch' }}>kayak en el río Larraun · cascada de Ixkier</span>
-                      </div>
-                    )}
+                  <div className="act-img" style={{ order: isReversed ? 2 : undefined, position: 'relative', borderRadius: 4, overflow: 'hidden', aspectRatio: '4 / 3.2' }}>
+                    <img src={imgSrc} alt={item.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
                     <span style={{ position: 'absolute', top: '1.1rem', left: '1.1rem', fontFamily: 'var(--font-fraunces), serif', fontSize: '2.6rem', lineHeight: 1, color: '#f7f3ea', textShadow: '0 2px 14px rgba(0,0,0,0.4)' }}>0{i + 1}</span>
                   </div>
 
