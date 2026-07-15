@@ -18,9 +18,33 @@ const outfit = Outfit({
   variable: '--font-outfit',
 })
 
+const SITE_URL = 'https://aralarabentura.eus'
+
 export const metadata: Metadata = {
-  title: 'Aralar Abentura — Turismo activo en la Sierra de Aralar, Navarra',
-  description: 'Parque de aventura, alquiler de bicis y kayak en Lekunberri. Tres experiencias únicas en plena naturaleza.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Aralar Abentura — Turismo activo en la Sierra de Aralar, Navarra',
+    template: '%s | Aralar Abentura',
+  },
+  description: 'Parque de aventura, alquiler de bicis y kayak en Lekunberri (Navarra). Beigorri, Plazaola Biziz Bizi y Larraun Kayak: tres experiencias únicas en la Sierra de Aralar.',
+  keywords: ['turismo activo Navarra', 'parque aventura Lekunberri', 'kayak río Larraun', 'alquiler bicis Vía Verde Plazaola', 'Beigorri Abentura', 'Sierra de Aralar', 'actividades familia Navarra'],
+  robots: { index: true, follow: true },
+  openGraph: {
+    siteName: 'Aralar Abentura',
+    type: 'website',
+    locale: 'es_ES',
+    alternateLocale: ['eu_EU', 'en_GB'],
+    images: [{ url: '/img/beigorri-01.jpg', width: 1200, height: 630, alt: 'Hayedo de la Sierra de Aralar — Aralar Abentura' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/img/beigorri-01.jpg'],
+  },
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
