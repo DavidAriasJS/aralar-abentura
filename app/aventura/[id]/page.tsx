@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import ActivityClient from '@/components/ActivityClient'
 import { ACTIVITY_DETAIL, type ActivityId } from '@/lib/content'
 
-const BASE = 'https://aralarabentura.eus'
+const BASE = 'https://www.aralarabentura.eus'
 
 const ACTIVITY_SEO: Record<ActivityId, {
   title: string

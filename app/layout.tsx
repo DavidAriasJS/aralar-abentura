@@ -18,7 +18,12 @@ const outfit = Outfit({
   variable: '--font-outfit',
 })
 
-const SITE_URL = 'https://aralarabentura.eus'
+// Mientras el dominio definitivo no esté activo, las URLs absolutas (og:image)
+// se resuelven contra el dominio de producción de Vercel; al conectar
+// www.aralarabentura.eus en Vercel pasarán a usarlo automáticamente.
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'https://www.aralarabentura.eus'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,11 +39,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     alternateLocale: ['eu_EU', 'en_GB'],
-    images: [{ url: '/img/beigorri-01.jpg', width: 1200, height: 630, alt: 'Hayedo de la Sierra de Aralar — Aralar Abentura' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Hayedo de la Sierra de Aralar — Aralar Abentura' }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/img/beigorri-01.jpg'],
+    images: ['/og-image.jpg'],
   },
   icons: {
     icon: '/icon.svg',

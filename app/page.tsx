@@ -5,19 +5,19 @@ export const metadata: Metadata = {
   title: 'Aralar Abentura — Turismo activo en la Sierra de Aralar, Navarra',
   description: 'Parque de aventura, alquiler de bicis y kayak en Lekunberri (Navarra). Beigorri, Plazaola Biziz Bizi y Larraun Kayak: tres experiencias únicas en la Sierra de Aralar.',
   alternates: {
-    canonical: 'https://aralarabentura.eus',
+    canonical: 'https://www.aralarabentura.eus',
     languages: {
-      'es': 'https://aralarabentura.eus',
-      'eu': 'https://aralarabentura.eus/?lang=eu',
-      'en': 'https://aralarabentura.eus/?lang=en',
-      'x-default': 'https://aralarabentura.eus',
+      'es': 'https://www.aralarabentura.eus',
+      'eu': 'https://www.aralarabentura.eus/?lang=eu',
+      'en': 'https://www.aralarabentura.eus/?lang=en',
+      'x-default': 'https://www.aralarabentura.eus',
     },
   },
   openGraph: {
     title: 'Aralar Abentura — Turismo activo en la Sierra de Aralar',
     description: 'Parque de aventura, alquiler de bicis y kayak en Lekunberri. Beigorri, Plazaola Biziz Bizi y Larraun Kayak.',
-    url: 'https://aralarabentura.eus',
-    images: [{ url: '/img/beigorri-01.jpg', width: 1200, height: 630, alt: 'Hayedo de la Sierra de Aralar — Aralar Abentura' }],
+    url: 'https://www.aralarabentura.eus',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Hayedo de la Sierra de Aralar — Aralar Abentura' }],
   },
 }
 
@@ -26,11 +26,11 @@ const jsonLd = {
   '@graph': [
     {
       '@type': ['LocalBusiness', 'TouristAttraction'],
-      '@id': 'https://aralarabentura.eus/#organization',
+      '@id': 'https://www.aralarabentura.eus/#organization',
       'name': 'Aralar Abentura',
       'description': 'Turismo activo en la Sierra de Aralar, Navarra. Parque de aventura Beigorri, alquiler de bicis Plazaola Biziz Bizi y kayak en el río Larraun.',
-      'url': 'https://aralarabentura.eus',
-      'image': 'https://aralarabentura.eus/img/beigorri-01.jpg',
+      'url': 'https://www.aralarabentura.eus',
+      'image': 'https://www.aralarabentura.eus/img/beigorri-01.jpg',
       'telephone': '+34689222475',
       'email': 'info@aralarabentura.eus',
       'address': {
@@ -59,11 +59,11 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://aralarabentura.eus/#website',
-      'url': 'https://aralarabentura.eus',
+      '@id': 'https://www.aralarabentura.eus/#website',
+      'url': 'https://www.aralarabentura.eus',
       'name': 'Aralar Abentura',
       'description': 'Turismo activo en la Sierra de Aralar, Navarra',
-      'publisher': { '@id': 'https://aralarabentura.eus/#organization' },
+      'publisher': { '@id': 'https://www.aralarabentura.eus/#organization' },
       'inLanguage': ['es', 'eu', 'en'],
     },
     {

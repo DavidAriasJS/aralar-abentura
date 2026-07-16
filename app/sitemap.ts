@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 
-const BASE = 'https://aralarabentura.eus'
+const BASE = 'https://www.aralarabentura.eus'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
