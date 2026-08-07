@@ -49,12 +49,19 @@ get_header();
 <main class="ab-page" style="--accent: <?php echo esc_attr( $accent ); ?>">
 
 	<section class="ab-page-hero">
-		<img
-			class="ab-hero__img"
-			src="<?php echo esc_url( ab_asset( $meta['hero'] ) ); ?>"
-			alt="<?php echo esc_attr( $page['hero']['title'] ); ?>"
-			fetchpriority="high"
-		/>
+		<?php
+		// LCP de la página: prioritaria y nunca diferida.
+		echo ab_picture(
+			$meta['hero'],
+			$page['hero']['title'],
+			array(
+				'class'         => 'ab-hero__img',
+				'sizes'         => '100vw',
+				'fetchpriority' => 'high',
+				'decoding'      => '',
+			)
+		);
+		?>
 		<div class="ab-page-hero__overlay"></div>
 
 		<div class="ab-page-hero__inner">
@@ -90,7 +97,13 @@ get_header();
 
 			<?php if ( $has_intro_image ) : ?>
 				<div class="ab-figure" data-reveal>
-					<img src="<?php echo esc_url( ab_asset( $meta['introImage'] ) ); ?>" alt="<?php echo esc_attr( $page['hero']['title'] ); ?>" loading="lazy" />
+					<?php
+					echo ab_picture(
+						$meta['introImage'],
+						$page['hero']['title'],
+						array( 'sizes' => '(min-width: 880px) 816px, 100vw' )
+					);
+					?>
 				</div>
 			<?php endif; ?>
 
@@ -103,7 +116,13 @@ get_header();
 
 					<?php if ( ! empty( $section_images[ $i ] ) ) : ?>
 						<div class="ab-section__figure">
-							<img src="<?php echo esc_url( ab_asset( $section_images[ $i ] ) ); ?>" alt="<?php echo esc_attr( $section['title'] ); ?>" loading="lazy" />
+							<?php
+							echo ab_picture(
+								$section_images[ $i ],
+								$section['title'],
+								array( 'sizes' => '(min-width: 880px) 816px, 100vw' )
+							);
+							?>
 						</div>
 					<?php endif; ?>
 
@@ -169,7 +188,13 @@ get_header();
 				<div class="anim-gallery gallery-grid">
 					<?php foreach ( $meta['gallery'] as $src ) : ?>
 						<div class="anim-gallery-item">
-							<img src="<?php echo esc_url( ab_asset( $src ) ); ?>" alt="<?php echo esc_attr( $page['hero']['title'] ); ?>" loading="lazy" />
+							<?php
+							echo ab_picture(
+								$src,
+								$page['hero']['title'],
+								array( 'sizes' => '(min-width: 900px) 300px, 50vw' )
+							);
+							?>
 						</div>
 					<?php endforeach; ?>
 				</div>
@@ -181,7 +206,13 @@ get_header();
 		<section class="ab-closing" data-reveal>
 			<div class="ab-container">
 				<div class="ab-closing__frame">
-					<img src="<?php echo esc_url( ab_asset( $meta['closingImage'] ) ); ?>" alt="<?php echo esc_attr( $page['hero']['title'] ); ?>" loading="lazy" />
+					<?php
+					echo ab_picture(
+						$meta['closingImage'],
+						$page['hero']['title'],
+						array( 'sizes' => '(min-width: 1280px) 1232px, 100vw' )
+					);
+					?>
 				</div>
 			</div>
 		</section>
@@ -200,7 +231,17 @@ get_header();
 	</section>
 
 	<section id="contacto" class="ab-contact ab-contact--activity">
-		<img class="ab-contact__img" src="<?php echo esc_url( ab_asset( 'img/plazaola-03.jpg' ) ); ?>" alt="" aria-hidden="true" loading="lazy" />
+		<?php
+		echo ab_picture(
+			'img/plazaola-03.jpg',
+			'',
+			array(
+				'class'       => 'ab-contact__img',
+				'sizes'       => '100vw',
+				'aria_hidden' => true,
+			)
+		);
+		?>
 		<div class="ab-contact__overlay"></div>
 		<div class="ab-contact__inner" data-reveal>
 			<p class="ab-kicker ab-kicker--light"><?php echo esc_html( $ui['contactKicker'] ); ?></p>

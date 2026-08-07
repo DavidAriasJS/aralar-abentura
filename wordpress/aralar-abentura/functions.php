@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AB_VERSION', '1.0.3' );
+define( 'AB_VERSION', '1.0.5' );
 define( 'AB_GSAP_VERSION', '3.15.0' );
 define( 'AB_LENIS_VERSION', '1.3.25' );
 

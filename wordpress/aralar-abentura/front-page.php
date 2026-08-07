@@ -36,12 +36,19 @@ get_header();
 <main class="ab-page">
 
 	<section id="top" class="ab-hero">
-		<img
-			class="ab-hero__img"
-			src="<?php echo esc_url( ab_asset( 'img/beigorri-01.jpg' ) ); ?>"
-			alt="Hayedo de la Sierra de Aralar"
-			fetchpriority="high"
-		/>
+		<?php
+		// La imagen del hero es el LCP de la portada: prioritaria y nunca diferida.
+		echo ab_picture(
+			'img/beigorri-01.jpg',
+			'Hayedo de la Sierra de Aralar',
+			array(
+				'class'         => 'ab-hero__img',
+				'sizes'         => '100vw',
+				'fetchpriority' => 'high',
+				'decoding'      => '',
+			)
+		);
+		?>
 		<div class="ab-hero__overlay"></div>
 
 		<div class="ab-hero__inner">
@@ -114,7 +121,14 @@ get_header();
 						style="--accent: <?php echo esc_attr( $accents[ $i ] ); ?>"
 					>
 						<div class="act-img">
-							<img src="<?php echo esc_url( ab_asset( $images[ $i ] ) ); ?>" alt="<?php echo esc_attr( $item['name'] ); ?>" loading="lazy" />
+							<?php
+								// Dos columnas a partir de 900px dentro del contenedor de 1280.
+								echo ab_picture(
+									$images[ $i ],
+									$item['name'],
+									array( 'sizes' => '(min-width: 900px) 600px, 100vw' )
+								);
+								?>
 							<span class="act-img__num"><?php echo esc_html( ab_num( $i ) ); ?></span>
 						</div>
 
@@ -163,7 +177,17 @@ get_header();
 	</section>
 
 	<section id="contacto" class="ab-contact">
-		<img class="ab-contact__img" src="<?php echo esc_url( ab_asset( 'img/plazaola-03.jpg' ) ); ?>" alt="" aria-hidden="true" loading="lazy" />
+		<?php
+		echo ab_picture(
+			'img/plazaola-03.jpg',
+			'',
+			array(
+				'class'       => 'ab-contact__img',
+				'sizes'       => '100vw',
+				'aria_hidden' => true,
+			)
+		);
+		?>
 		<div class="ab-contact__overlay"></div>
 		<div class="ab-contact__inner" data-reveal>
 			<p class="ab-kicker ab-kicker--light"><?php echo esc_html( $t['contact']['kicker'] ); ?></p>

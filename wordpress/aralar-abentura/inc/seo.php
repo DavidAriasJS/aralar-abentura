@@ -91,7 +91,9 @@ function ab_seo_activity_data() {
 				),
 			),
 			'plazaola' => array(
-				'title'             => 'Plazaola Biziz Bizi — Alquiler de bicis en la Vía Verde del Plazaola',
+				// Sin repetir «Plazaola»: con el sufijo de marca, el título completo
+				// pasaba de 86 caracteres y se cortaba en el resultado de búsqueda.
+				'title'             => 'Plazaola Biziz Bizi — Alquiler de bicis en la Vía Verde',
 				'description'       => 'Recorre la Vía Verde del Plazaola en bici de montaña o eléctrica. 78 km de túneles y bosque desde 23 €/media jornada. Centro cicloturista en Lekunberri, Navarra.',
 				'image'             => 'img/plazaola-02.jpg',
 				'schemaName'        => 'Plazaola Biziz Bizi',
@@ -180,8 +182,18 @@ function ab_seo_home_faq() {
 	);
 }
 
-/** Título del documento para la petición actual. */
-function ab_document_title() {
+/**
+ * Título del documento para la petición actual.
+ *
+ * @param string $title Título que trae WordPress; se devuelve tal cual fuera de
+ *                      las vistas del tema, para no titular «Aralar Abentura —
+ *                      Turismo activo…» una entrada de ejemplo.
+ */
+function ab_document_title( $title = '' ) {
+	if ( ! ab_is_theme_view() ) {
+		return $title;
+	}
+
 	$lang     = ab_current_lang();
 	$activity = ab_current_activity();
 
@@ -266,8 +278,37 @@ add_filter( 'language_attributes', 'ab_language_attributes' );
 // El canónico y los hreflang los emite el tema; se retira el de WP para no duplicar.
 remove_action( 'wp_head', 'rel_canonical' );
 
+/**
+ * ¿Es una de las vistas propias del tema (portada o página de actividad)?
+ *
+ * Todo lo demás —una entrada, un archivo de autor, la categoría por defecto—
+ * queda fuera del sitio real. Antes recibía los metadatos y el JSON-LD de la
+ * portada, de modo que se declaraba una FAQPage sobre contenido que no la
+ * contiene; Google exige que el marcado corresponda a lo visible en la página,
+ * y ese desajuste puede invalidar el resultado enriquecido de todo el dominio.
+ */
+function ab_is_theme_view() {
+	return ab_current_activity() || is_front_page();
+}
+
+/**
+ * Fuera de las vistas propias: noindex y ningún metadato heredado.
+ *
+ * `follow` para que los enlaces del pie sigan transmitiendo señal a la portada
+ * y a las actividades.
+ */
+function ab_head_meta_offsite() {
+	echo "<meta name=\"robots\" content=\"noindex, follow\" />\n";
+}
+
 /** Cabecera: description, canonical, hreflang, Open Graph y Twitter. */
 function ab_head_meta() {
+	if ( ! ab_is_theme_view() ) {
+		ab_head_meta_offsite();
+
+		return;
+	}
+
 	$lang        = ab_current_lang();
 	$canonical   = ab_canonical_url();
 	$description = ab_meta_description();
@@ -550,6 +591,11 @@ function ab_schema_activity( $id ) {
 
 /** Imprime el bloque JSON-LD correspondiente a la petición. */
 function ab_print_schema() {
+	// Solo en las vistas propias: el marcado tiene que describir lo que se ve.
+	if ( ! ab_is_theme_view() ) {
+		return;
+	}
+
 	$activity = ab_current_activity();
 	$schema   = $activity ? ab_schema_activity( $activity ) : ab_schema_home();
 
@@ -595,3 +641,18 @@ function ab_register_sitemap_provider() {
 	wp_register_sitemap_provider( 'aventuras', new AB_Sitemap_Activities() );
 }
 add_action( 'init', 'ab_register_sitemap_provider' );
+
+/**
+ * Deja fuera del sitemap los archivos de autor y de taxonomías.
+ *
+ * En un sitio de cuatro páginas no aportan nada, y el de autor exponía además el
+ * nombre del usuario administrador en `/author/admin/`.
+ *
+ * @param WP_Sitemaps_Provider $provider Proveedor a registrar.
+ * @param string               $name     Nombre del proveedor.
+ * @return WP_Sitemaps_Provider|false
+ */
+function ab_filter_sitemap_providers( $provider, $name ) {
+	return in_array( $name, array( 'users', 'taxonomies' ), true ) ? false : $provider;
+}
+add_filter( 'wp_sitemaps_add_provider', 'ab_filter_sitemap_providers', 10, 2 );

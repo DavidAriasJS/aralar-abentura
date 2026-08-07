@@ -13,6 +13,103 @@ function ab_asset( $rel ) {
 }
 
 /**
+ * Anchos de las variantes WebP generadas para cada JPEG.
+ *
+ * Se generan con `tools/build-webp.sh`. Una imagen solo tiene las variantes que
+ * no superan su ancho original, así que la existencia se comprueba en disco.
+ */
+function ab_image_widths() {
+	return array( 640, 1024, 1440, 2000 );
+}
+
+/**
+ * `srcset` de las variantes WebP de una imagen, o '' si no hay ninguna.
+ *
+ * @param string $rel Ruta del JPEG relativa a `assets/`, p. ej. 'img/beigorri-01.jpg'.
+ */
+function ab_srcset( $rel ) {
+	static $cache = array();
+
+	if ( isset( $cache[ $rel ] ) ) {
+		return $cache[ $rel ];
+	}
+
+	$base    = preg_replace( '/\.jpe?g$/i', '', ltrim( $rel, '/' ) );
+	$sources = array();
+
+	foreach ( ab_image_widths() as $w ) {
+		$candidate = $base . '-' . $w . '.webp';
+
+		if ( file_exists( get_theme_file_path( 'assets/' . $candidate ) ) ) {
+			$sources[] = esc_url( ab_asset( $candidate ) ) . ' ' . $w . 'w';
+		}
+	}
+
+	$cache[ $rel ] = implode( ', ', $sources );
+
+	return $cache[ $rel ];
+}
+
+/**
+ * Imagen responsive: WebP por `srcset` con el JPEG original como reserva.
+ *
+ * Se emite un `<picture>` para que un navegador sin soporte de WebP reciba el
+ * JPEG. El CSS neutraliza la caja del `<picture>` con `display: contents`, de
+ * modo que el `<img>` conserva exactamente el mismo comportamiento que antes.
+ *
+ * Si no hay variantes WebP, devuelve un `<img>` suelto: el tema sigue
+ * funcionando aunque falten los assets generados.
+ *
+ * @param string $rel  Ruta del JPEG relativa a `assets/`.
+ * @param string $alt  Texto alternativo; '' para imagen decorativa.
+ * @param array  $args class, sizes, loading, fetchpriority, decoding, aria_hidden.
+ */
+function ab_picture( $rel, $alt = '', $args = array() ) {
+	$a = wp_parse_args(
+		$args,
+		array(
+			'class'         => '',
+			'sizes'         => '100vw',
+			'loading'       => 'lazy',
+			'decoding'      => 'async',
+			'fetchpriority' => '',
+			'aria_hidden'   => false,
+		)
+	);
+
+	$attrs = sprintf( ' src="%s" alt="%s"', esc_url( ab_asset( $rel ) ), esc_attr( $alt ) );
+
+	if ( '' !== $a['class'] ) {
+		$attrs .= sprintf( ' class="%s"', esc_attr( $a['class'] ) );
+	}
+	if ( $a['aria_hidden'] ) {
+		$attrs .= ' aria-hidden="true"';
+	}
+	// Una imagen prioritaria no debe llevar loading="lazy": se contradicen.
+	if ( '' !== $a['fetchpriority'] ) {
+		$attrs .= sprintf( ' fetchpriority="%s"', esc_attr( $a['fetchpriority'] ) );
+	} elseif ( '' !== $a['loading'] ) {
+		$attrs .= sprintf( ' loading="%s"', esc_attr( $a['loading'] ) );
+	}
+	if ( '' !== $a['decoding'] ) {
+		$attrs .= sprintf( ' decoding="%s"', esc_attr( $a['decoding'] ) );
+	}
+
+	$srcset = ab_srcset( $rel );
+
+	if ( '' === $srcset ) {
+		return '<img' . $attrs . ' />';
+	}
+
+	return sprintf(
+		'<picture><source type="image/webp" srcset="%s" sizes="%s" /><img%s /></picture>',
+		esc_attr( $srcset ),
+		esc_attr( $a['sizes'] ),
+		$attrs
+	);
+}
+
+/**
  * Idioma activo de la petición.
  *
  * Se resuelve en servidor a partir de `?lang=`, de modo que cada idioma se

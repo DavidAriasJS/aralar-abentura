@@ -4,7 +4,7 @@ Theme URI: https://www.aralarabentura.eus
 Author: muxu estudio
 Author URI: https://muxu.studio
 Description: Tema a medida para Aralar Abentura (Lekunberri, Navarra). Réplica exacta del diseño desarrollado en Next.js: portada y tres páginas de actividad (Beigorri, Plazaola Biziz Bizi y Larraun Kayak) en castellano, euskera e inglés, con SEO/JSON-LD y animaciones GSAP + Lenis.
-Version: 1.0.3
+Version: 1.0.5
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
@@ -67,6 +67,12 @@ body {
 
 img { max-width: 100%; display: block; }
 a { text-decoration: none; }
+
+/* Las imágenes se sirven en WebP con `srcset` y el JPEG como reserva, lo que
+   obliga a envolverlas en <picture>. `display: contents` hace que ese envoltorio
+   no genere caja: el <img> se maqueta exactamente igual que si fuese hijo
+   directo, así que ninguna regla de las de abajo necesita cambiar. */
+picture { display: contents; }
 
 /* ── Animaciones CSS (sin dependencia de JS) ──────────────────────────── */
 @keyframes ab-kenburns {

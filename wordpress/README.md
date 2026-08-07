@@ -38,6 +38,7 @@ Nada más. El contenido no se administra desde el escritorio: va en `inc/content
 aralar-abentura/
 ├── style.css                  Cabecera del tema + TODA la hoja de estilos
 ├── screenshot.jpg             Miniatura del escritorio (1200×900, la portada)
+├── tools/build-webp.sh        Regenera las variantes WebP de las imágenes
 ├── functions.php              Arranque: assets, rewrite de /aventura/{id}, routing
 ├── index.php                  Plantilla de reserva (404 y contenido añadido después)
 ├── header.php · footer.php    Header fijo, footer y FAB de WhatsApp
@@ -86,6 +87,35 @@ que el sitio ya tiene indexada. Las versiones sin barra devuelven un **301** a l
 canónica, preservando el idioma (`/aventura/beigorri?lang=eu` → `/aventura/beigorri/?lang=eu`).
 Así hay una sola URL válida por página y activar este tema no cambia ninguna URL respecto
 al tema que había en producción.
+
+## Imágenes
+
+Las fotos se sirven en **WebP con `srcset`**, en cuatro anchos (640, 1024, 1440 y 2000 px),
+envueltas en `<picture>` con el JPEG original como reserva para navegadores sin soporte de
+WebP. Cada visitante descarga **una sola** variante, la que corresponde a su pantalla.
+
+Al añadir o cambiar una foto hay que regenerar las variantes:
+
+```bash
+bash tools/build-webp.sh      # requiere: brew install webp
+```
+
+En las plantillas no se escriben etiquetas `<img>` a mano: se usa el helper
+
+```php
+echo ab_picture( 'img/beigorri-01.jpg', 'Texto alternativo', array(
+    'sizes' => '(min-width: 900px) 600px, 100vw',
+) );
+```
+
+El parámetro `sizes` es importante: le dice al navegador **qué ancho ocupará la imagen** para
+que elija bien la variante. Si se añade una imagen en un contexto nuevo, hay que calcularlo
+según el contenedor. Las imágenes prioritarias (los *hero*, que son el LCP) llevan
+`'fetchpriority' => 'high'` y no se difieren.
+
+> El tema pesa 28 MB en disco porque guarda los JPEG originales **y** las 65 variantes. Es
+> el precio de que cada visita descargue lo mínimo; el zip resultante ronda los 29 MB, así
+> que si el hosting limita la subida por el escritorio, hay que subirlo por SFTP.
 
 ## Idiomas
 
@@ -167,6 +197,31 @@ El contenido se verificó volcando los arrays de `inc/content.php` a JSON y comp
 con `lib/content.ts` hoja por hoja: **807 hojas, 0 valores distintos**. Las únicas
 diferencias son 9 `waMessage` duplicados dentro de `home.activities.items[]` que el
 original tampoco usaba, y 9 cadenas añadidas para el 404 y el selector de idioma.
+
+### Cambios de la 1.0.5
+
+Optimización de imágenes (PERF-02 de la auditoría) y arreglos de SEO detectados en ella:
+
+- **WebP con `srcset`** en cuatro anchos, con `<picture>` y JPEG de reserva. Medido contra
+  producción, con todas las imágenes diferidas forzadas a cargar:
+
+  | Página | Antes | Ahora | Ahorro |
+  | --- | --- | --- | --- |
+  | Portada (escritorio) | 4222 KB | 1020 KB | 76 % |
+  | Portada (móvil) | 4222 KB | 583 KB | 86 % |
+  | Beigorri (escritorio) | 4638 KB | 2057 KB | 56 % |
+  | Plazaola (móvil) | 3491 KB | 358 KB | 90 % |
+
+  Alturas idénticas al píxel en las 8 combinaciones. La diferencia de píxeles que queda
+  (0,7–6,7 %) es reescalado: antes el navegador reducía un JPEG de 2000 px, ahora recibe la
+  variante del tamaño justo. Comprobado por recorte que la composición es la misma.
+- **Sin metadatos ni JSON-LD fuera de las vistas del tema.** Una entrada o un archivo de
+  autor heredaban el `<title>`, la canónica y el `FAQPage` de la portada; se declaraba así
+  una FAQ sobre contenido que no la contiene, lo que puede invalidar el resultado
+  enriquecido de todo el dominio. Ahora esas páginas salen con `noindex, follow` y su
+  propio título.
+- **Archivos de autor y taxonomías fuera del sitemap**: `/author/admin/` ya no se anuncia.
+- **Título de Plazaola** recortado de 86 a 73 caracteres, que era donde se cortaba.
 
 ### Cambios de la 1.0.2
 
